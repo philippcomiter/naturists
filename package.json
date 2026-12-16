@@ -1,0 +1,14 @@
+{
+  "name": "naturists",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mehrsprachiges Verzeichnis für FKK-Strände, Naturisten-Campingplätze, Resorts und Saunen in Europa",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && npx --yes serve dist -l 4321"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

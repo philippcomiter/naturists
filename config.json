@@ -1,0 +1,16 @@
+{
+  "siteName": "NaturistMap",
+  "baseUrl": "https://naturistmap.example",
+  "defaultLanguage": "en",
+  "languages": ["de", "en", "fr", "es", "it", "nl"],
+  "categories": ["beach", "campsite", "resort", "sauna"],
+  "imprint": {
+    "company": "Newshores UG (haftungsbeschränkt)",
+    "street": "Adalbert-Stifter-Straße 3a",
+    "city": "82031 Grünwald",
+    "country": "Deutschland",
+    "register": "Amtsgericht München, HRB 197298",
+    "vatId": "DE281744294",
+    "email": "ph@newshores.de"
+  }
+}
