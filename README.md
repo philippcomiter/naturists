@@ -88,3 +88,9 @@ Fehlt eine Beschreibung in einer Sprache, wird die englische verwendet.
 - Koordinaten und Webseiten der Beispielorte prüfen
 - Datenschutzerklärung
 - Kartenkacheln: für mehr Traffic eigenen Kachel-Anbieter statt openstreetmap.org
+
+## Tägliche Routine: Camping-Profile
+
+Jeden Tag werden bis zu drei Einträge aus `data/camping.csv` vervollständigt (Beschreibung DE/EN, Webseite, Titelbild).
+Titelbilder entstehen mit `python3 tools/title_image.py <ID> <Bild> "<Name>" "<Ort · Region · Land>"` und liegen in `src/photos/`.
+Ein Eintrag gilt als erledigt, wenn die Spalte „Foto URL“ gefüllt ist.
