@@ -105,3 +105,9 @@ h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 18px; }
   .map { height: 360px; }
   .site-header .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-direction: column; align-items: flex-start; }
 }
+
+/* Gruppierte Marker */
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(14, 124, 134, 0.25) !important; }
+.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: var(--sea) !important; color: #fff !important; font: 700 13px var(--font) !important; }
+.pin-lake { background: #3b82c4; }
+.card-visual.lake { background: linear-gradient(160deg, #cfe9f7 0%, #7cc0e3 45%, #4f9a6a 46%, #2f7a4f 100%); }

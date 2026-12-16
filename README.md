@@ -8,7 +8,8 @@ Statische Seite, gebaut mit einem eigenen kleinen Generator ohne externe Abhäng
 | Datei / Ordner | Inhalt |
 |---|---|
 | `config.json` | Seitenname, Domain, Sprachen, Kategorien, Impressumsdaten |
-| `data/places.json` | Alle Orte (später aus einem Google Sheet) |
+| `data/places.csv` | Alle Orte, Export des Google Sheets „Nudistinsider“ |
+| `src/sheet.mjs` | Liest die Orte aus dem Sheet bzw. aus `data/places.csv` |
 | `src/i18n.json` | Alle Texte der Oberfläche in jeder Sprache, Ländernamen |
 | `src/styles.css` | Design |
 | `src/map.js` | Karte (Leaflet + OpenStreetMap) und Kategorie-Filter |
@@ -40,9 +41,22 @@ npm run serve      # baut und startet einen lokalen Server auf Port 4321
 4. **Save and Deploy**. Danach baut Cloudflare die Seite bei jeder Änderung im Repository automatisch neu.
 5. Unter **Custom domains** die eigene Domain verbinden.
 
-## Einen Ort hinzufügen
+## Daten: Google Sheet „Nudistinsider“
 
-Neuer Eintrag in `data/places.json`:
+Die Orte werden im Google Sheet gepflegt (Tabs „Strände“, „FKK Camping“, „Fkk Hotels“, alle mit denselben Spalten).
+Wichtige Spalten für die Seite: `Name`, `Land`, `Region`, `Ort`, `ID` (eindeutig, wird Teil der Adresse), `Kategorie`
+(Strand, Badesee, Campingplatz, Resort, Hotel, Sauna), `Lat`, `Lng`, `Seite` (FKK, Swinger, Beide; „Swinger“ erscheint hier nicht),
+`Geprüft` (ja/nein), `Beschreibung`, `Beschreibung EN`, `Webseite`.
+
+Zwei Wege, die Daten in die Seite zu bringen:
+
+1. **Automatisch:** Das Sheet unter „Datei → Freigeben → Im Web veröffentlichen“ als CSV veröffentlichen und die Adresse
+   in Cloudflare als Variable `SHEET_CSV_URL` eintragen. Dann liest jeder Build die aktuellen Daten direkt aus dem Sheet.
+2. **Über das Repository:** Den Tab als CSV nach `data/places.csv` exportieren und hochladen.
+
+### Altes Format (nur zur Referenz)
+
+Ein Eintrag hatte früher diese Form:
 
 ```json
 {

@@ -1,21 +1,23 @@
 // Statischer Seitengenerator für das Naturisten-Verzeichnis.
-// Liest config.json, src/i18n.json und data/places.json und schreibt die fertige Seite nach dist/.
+// Liest config.json, src/i18n.json und die Orte aus dem Google Sheet (bzw. data/places.csv) und schreibt die fertige Seite nach dist/.
 // Keine externen Abhängigkeiten: `node build.mjs` genügt.
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { loadPlaces } from "./src/sheet.mjs";
 
 const ROOT = new URL(".", import.meta.url).pathname;
 const DIST = join(ROOT, "dist");
 
 const config = JSON.parse(readFileSync(join(ROOT, "config.json"), "utf8"));
 const i18n = JSON.parse(readFileSync(join(ROOT, "src/i18n.json"), "utf8"));
-const places = JSON.parse(readFileSync(join(ROOT, "data/places.json"), "utf8"));
+const places = await loadPlaces(ROOT);
 
 const LANGS = config.languages;
 const CATS = config.categories;
 const BASE = config.baseUrl.replace(/\/$/, "");
 const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4";
+const CLUSTER = "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3";
 
 // ---------- Hilfsfunktionen ----------
 
@@ -23,7 +25,8 @@ const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const slugify = (s) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
     .replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 const t = (lang, key, vars = {}) => {
@@ -34,7 +37,17 @@ const t = (lang, key, vars = {}) => {
 const countryName = (lang, code) => i18n[lang].countryNames[code] ?? code;
 const countrySlug = (lang, code) => slugify(countryName(lang, code));
 const catName = (lang, cat) => i18n[lang].categories[cat];
-const desc = (lang, p) => p.description?.[lang] ?? p.description?.[config.defaultLanguage] ?? "";
+const hasGeo = (p) => Number.isFinite(p.lat) && Number.isFinite(p.lng);
+// Eigene Beschreibung aus dem Sheet, sonst ein sachlicher Standardsatz aus den Stammdaten
+const desc = (lang, p) =>
+  p.description?.[lang] ||
+  t(lang, "descTemplate", {
+    name: p.name,
+    cat: lang === "de" || lang === "nl" ? catName(lang, p.type) : catName(lang, p.type).toLowerCase(),
+    town: p.town || p.region,
+    region: p.region || "",
+    country: countryName(lang, p.country),
+  }).replace(/, \(/, " (").replace(/ in ,/, " in");
 
 const paths = {
   home: (lang) => `/${lang}/`,
@@ -73,7 +86,10 @@ function layout({ lang, title, description, pathFor, body, mapPoints = null, jso
 
   const mapAssets = mapPoints
     ? `<link rel="stylesheet" href="${LEAFLET}/leaflet.min.css">
-  <script defer src="${LEAFLET}/leaflet.min.js"></script>`
+  <link rel="stylesheet" href="${CLUSTER}/MarkerCluster.min.css">
+  <link rel="stylesheet" href="${CLUSTER}/MarkerCluster.Default.min.css">
+  <script defer src="${LEAFLET}/leaflet.min.js"></script>
+  <script defer src="${CLUSTER}/leaflet.markercluster.min.js"></script>`
     : "";
   const mapScript = mapPoints
     ? `<script>window.MAP_POINTS=${JSON.stringify(mapPoints)};</script>
@@ -126,7 +142,7 @@ const card = (lang, p) => `
       <div class="card-visual ${p.type}"><span class="badge">${esc(catName(lang, p.type))}</span></div>
       <div class="card-body">
         <p class="card-title">${esc(p.name)}</p>
-        <p class="card-meta">${esc(p.town)} · ${esc(countryName(lang, p.country))}</p>
+        <p class="card-meta">${esc([p.town || p.region, countryName(lang, p.country)].filter(Boolean).join(" · "))}</p>
       </div>
     </a>`;
 
@@ -139,7 +155,7 @@ const chips = (lang, list) => {
 };
 
 const points = (lang, list) =>
-  list.map((p) => ({ n: p.name, t: p.type, c: catName(lang, p.type), la: p.lat, ln: p.lng, u: paths.place(lang, p) }));
+  list.filter(hasGeo).map((p) => ({ n: p.name, t: p.type, c: catName(lang, p.type), la: p.lat, ln: p.lng, u: paths.place(lang, p) }));
 
 // ---------- Seiten ----------
 
@@ -149,6 +165,18 @@ copyFileSync(join(ROOT, "src/styles.css"), join(DIST, "assets/styles.css"));
 copyFileSync(join(ROOT, "src/map.js"), join(DIST, "assets/map.js"));
 
 const countries = [...new Set(places.map((p) => p.country))];
+// Startseite: offizielle Orte mit genauen Koordinaten, je Land höchstens zwei, insgesamt zwölf
+const featured = (() => {
+  const pick = [], perCountry = {};
+  const pool = places.filter((p) => hasGeo(p) && /offiziell/i.test(p.status || "") && p.precision === "Ort genau");
+  for (const p of [...pool, ...places.filter(hasGeo)]) {
+    if (pick.length >= 12) break;
+    if (pick.includes(p) || (perCountry[p.country] || 0) >= 2) continue;
+    perCountry[p.country] = (perCountry[p.country] || 0) + 1;
+    pick.push(p);
+  }
+  return pick;
+})();
 
 for (const lang of LANGS) {
   // Startseite
@@ -178,8 +206,8 @@ for (const lang of LANGS) {
   </div>
 </div></section>
 <section><div class="wrap">
-  <h2>${esc(t(lang, "allPlaces"))}</h2>
-  <div class="grid" id="cards">${places.map((p) => card(lang, p)).join("")}
+  <h2>${esc(t(lang, "featured"))}</h2>
+  <div class="grid" id="cards">${featured.map((p) => card(lang, p)).join("")}
   </div>
 </div></section>`,
   }));
@@ -212,16 +240,17 @@ for (const lang of LANGS) {
   // Ortsseiten
   for (const p of places) {
     const cName = countryName(lang, p.country);
-    const nearby = places
-      .filter((o) => o.id !== p.id)
+    const nearby = !hasGeo(p) ? [] : places
+      .filter((o) => o.id !== p.id && hasGeo(o))
       .map((o) => ({ o, d: distanceKm(p, o) }))
       .sort((a, b) => a.d - b.d)
       .slice(0, 3)
       .map(({ o }) => o);
-    const schemaType = { beach: "Beach", campsite: "Campground", resort: "Resort", sauna: "TouristAttraction" }[p.type];
+    const schemaType = { beach: "Beach", lake: "LakeBodyOfWater", campsite: "Campground", resort: "Resort", sauna: "TouristAttraction" }[p.type] || "TouristAttraction";
+    const where = [p.town, p.region].filter(Boolean).join(", ");
     write(paths.place(lang, p), layout({
       lang,
-      title: `${p.name} – ${catName(lang, p.type)}, ${p.town} | ${config.siteName}`,
+      title: `${p.name} – ${catName(lang, p.type)}, ${p.town || p.region || cName} | ${config.siteName}`,
       description: desc(lang, p) || `${p.name}: ${catName(lang, p.type)} in ${p.town}, ${cName}.`,
       pathFor: (l) => paths.place(l, p),
       mapPoints: points(lang, [p]),
@@ -231,7 +260,7 @@ for (const lang of LANGS) {
         name: p.name,
         description: desc(lang, p),
         address: { "@type": "PostalAddress", addressLocality: p.town, addressRegion: p.region, addressCountry: p.country },
-        geo: { "@type": "GeoCoordinates", latitude: p.lat, longitude: p.lng },
+        ...(hasGeo(p) ? { geo: { "@type": "GeoCoordinates", latitude: p.lat, longitude: p.lng } } : {}),
         ...(p.website ? { url: p.website } : {}),
       },
       body: `
@@ -240,22 +269,25 @@ for (const lang of LANGS) {
   <h1>${esc(p.name)}</h1>
   <div class="place-head">
     <span class="pill">${esc(catName(lang, p.type))}</span>
-    <span class="pill">${esc(p.town)}, ${esc(p.region)}</span>
+    ${where ? `<span class="pill">${esc(where)}</span>` : ""}
+    ${lang === "de" && p.status ? `<span class="pill">${esc(p.status)}</span>` : ""}
     ${p.verified ? "" : `<span class="pill warn">${esc(t(lang, "unverified"))}</span>`}
   </div>
 </div></div>
 <section><div class="wrap place-layout">
   <div>
     <p class="lead">${esc(desc(lang, p))}</p>
-    <div id="map" class="map small"></div>
+    ${hasGeo(p) ? `<div id="map" class="map small"></div>` : ""}
+    ${hasGeo(p) && p.precision !== "Ort genau" ? `<p class="card-meta">${esc(t(lang, "precisionApprox"))}</p>` : ""}
   </div>
   <aside class="facts">
     <dl>
       <dt>${esc(t(lang, "type"))}</dt><dd>${esc(catName(lang, p.type))}</dd>
-      <dt>${esc(t(lang, "location"))}</dt><dd>${esc(p.town)}, ${esc(cName)}</dd>
+      <dt>${esc(t(lang, "location"))}</dt><dd>${esc([p.town, cName].filter(Boolean).join(", "))}</dd>
+      ${p.source ? `<dt>${esc(t(lang, "source"))}</dt><dd>${esc(p.source)}</dd>` : ""}
     </dl>
     <div class="btn-row">
-      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">${esc(t(lang, "directions"))}</a>
+      ${hasGeo(p) ? `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">${esc(t(lang, "directions"))}</a>` : ""}
       ${p.website ? `<a class="btn secondary" href="${esc(p.website)}" target="_blank" rel="noopener">${esc(t(lang, "website"))}</a>` : ""}
     </div>
   </aside>

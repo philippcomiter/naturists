@@ -2,8 +2,21 @@
   "siteName": "Nudist Insider",
   "baseUrl": "https://nudistinsider.com",
   "defaultLanguage": "en",
-  "languages": ["de", "en", "fr", "es", "it", "nl"],
-  "categories": ["beach", "campsite", "resort", "sauna"],
+  "languages": [
+    "de",
+    "en",
+    "fr",
+    "es",
+    "it",
+    "nl"
+  ],
+  "categories": [
+    "beach",
+    "lake",
+    "campsite",
+    "resort",
+    "sauna"
+  ],
   "imprint": {
     "company": "Newshores UG (haftungsbeschränkt)",
     "street": "Adalbert-Stifter-Straße 3a",
