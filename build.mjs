@@ -204,6 +204,8 @@ const featured = (() => {
 const SLIDE_ORDER = ["cala-macarella", "platja-des-cavallet", "torre-salsa-funcitedda", "vera-playa", "lokrum-fkk-strand", "plaka-fkk-teil"];
 const slides = places.filter((p) => p.photo && p.type === "beach")
   .sort((a, b) => ((SLIDE_ORDER.indexOf(a.id) + 1) || 99) - ((SLIDE_ORDER.indexOf(b.id) + 1) || 99));
+// Zwölf Karten (3 Zeilen à 4): Strände mit Foto, aufgefüllt mit weiteren bekannten Stränden
+const top12 = [...slides, ...["es-trenc", "maspalomas-fkk-bereich", "plage-du-village-naturiste-cap-d-agde"].map((id) => places.find((p) => p.id === id)).filter((p) => p && !p.photo)].slice(0, 12);
 for (const lang of LANGS) {
   // Startseite
   const countryLinks = countries
@@ -225,18 +227,18 @@ for (const lang of LANGS) {
   <a class="btn" href="#map">${esc(t(lang, "toMap"))}</a>
 </div></div>
 <section><div class="wrap">
-  <div class="sec-head"><h2>${esc(t(lang, "featured"))}</h2>${slides.length > 3 ? `<div class="rail-nav"><button data-dir="-1" aria-label="‹">‹</button><button data-dir="1" aria-label="›">›</button></div>` : ""}</div>
-  <div class="rail" id="rail">${(slides.length ? slides : featured).map((p) => `
-    <a class="rail-card" href="${paths.place(lang, p)}"><img src="${cardPath(p)}" alt="${esc(p.name)}" loading="lazy" width="900" height="675"></a>`).join("")}
-  </div>
-</div></section>
-<section><div class="wrap">
   <h2>${esc(t(lang, "mapTitle"))}</h2>
   <div class="chips" role="group">
     <button class="chip" data-filter="all" aria-pressed="true">${esc(t(lang, "filterAll"))} <small>${places.length}</small></button>
     ${TILES.map(([cat, img]) => `<button class="chip chip-img" data-filter="${cat}" aria-pressed="false"><img src="/assets/${img}-sm.jpg" alt="" width="28" height="28">${esc(i18n[lang].categoriesPlural[cat])} <small>${places.filter((p) => p.type === cat).length}</small></button>`).join("\n    ")}
   </div>
   <div id="map" class="map"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>${esc(t(lang, "featured"))}</h2>
+  <div class="top-grid">${top12.map((p) => `
+    <a class="top-card" href="${paths.place(lang, p)}"><img src="${cardPath(p)}" alt="${esc(p.name)}" loading="lazy" width="900" height="675"></a>`).join("")}
+  </div>
 </div></section>
 <section><div class="wrap">
   <h2>${esc(t(lang, "countries"))}</h2>

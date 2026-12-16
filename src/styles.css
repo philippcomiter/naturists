@@ -161,3 +161,9 @@ h2.sub { font-size: 20px; margin: 32px 0 12px; }
 .logo-mark { margin-right: 10px; }
 .logo-a { color: #1d4e6b; }
 .logo-b { color: #e8543e; }
+
+.top-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.top-card { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s; display: block; }
+.top-card:hover { transform: translateY(-3px); }
+.top-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+@media (max-width: 800px) { .top-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
