@@ -122,7 +122,7 @@ function layout({ lang, title, description, pathFor, body, mapPoints = null, jso
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="${paths.home(lang)}"><img class="logo-mark" src="/assets/logo.png" alt="" height="40">${esc(config.siteName)}</a>
+    <a class="logo" href="${paths.home(lang)}"><img class="logo-mark" src="/assets/logo.png" alt="" height="40"><span class="logo-a">Nudist</span><span class="logo-b">Insider</span></a>
     <nav class="lang-switch" aria-label="Language">${langLinks}</nav>
   </div>
 </header>

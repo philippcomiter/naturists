@@ -156,3 +156,8 @@ h2.sub { font-size: 20px; margin: 32px 0 12px; }
 .avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: var(--shadow); flex: none; }
 .hero-img figcaption a { color: inherit; }
 @media (max-width: 800px) { .cover { min-height: 360px; } .cover::before { background: linear-gradient(180deg, rgba(8,40,46,.35) 0%, rgba(8,40,46,.7) 100%); } .avatar { width: 64px; height: 64px; } .country-list { grid-template-columns: 1fr 1fr; gap: 8px; } .country-link { padding: 11px 12px; font-size: 14px; } .country-link span { font-size: 12px; } .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; } .chip { white-space: nowrap; flex: none; } }
+
+.logo { gap: 0; }
+.logo-mark { margin-right: 10px; }
+.logo-a { color: #1d4e6b; }
+.logo-b { color: #e8543e; }
