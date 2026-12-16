@@ -74,7 +74,13 @@
     "featured": "Ausgewählte Orte",
     "precisionApprox": "Lage ungefähr (Ortsmitte)",
     "descTemplate": "{name} ist ein {cat} in {town}, {region} ({country}).",
-    "statusLabel": "Hinweis"
+    "statusLabel": "Hinweis",
+    "gmapsTitle": "Fotos und Bewertungen bei Google Maps",
+    "gmapsText": "Hier kannst du die Satellitenansicht von Google Maps laden, mit Fotos und Bewertungen anderer Besucher. Dabei werden Daten an Google übertragen.",
+    "loadExternal": "Inhalt laden",
+    "videoTitle": "Video",
+    "videoText": "Dieses Video wird von YouTube bereitgestellt. Beim Laden werden Daten an YouTube (Google) übertragen.",
+    "comingSoon": "Demnächst"
   },
   "en": {
     "langName": "English",
@@ -151,7 +157,13 @@
     "featured": "Featured places",
     "precisionApprox": "Approximate location (town centre)",
     "descTemplate": "{name} is a {cat} in {town}, {region} ({country}).",
-    "statusLabel": "Note"
+    "statusLabel": "Note",
+    "gmapsTitle": "Photos and reviews on Google Maps",
+    "gmapsText": "Load the Google Maps satellite view with photos and reviews from other visitors. Data will be sent to Google.",
+    "loadExternal": "Load content",
+    "videoTitle": "Video",
+    "videoText": "This video is provided by YouTube. Loading it sends data to YouTube (Google).",
+    "comingSoon": "Coming soon"
   },
   "fr": {
     "langName": "Français",
@@ -228,7 +240,13 @@
     "featured": "Lieux à la une",
     "precisionApprox": "Emplacement approximatif (centre-ville)",
     "descTemplate": "{name} : {cat} à {town}, {region} ({country}).",
-    "statusLabel": "Remarque"
+    "statusLabel": "Remarque",
+    "gmapsTitle": "Photos et avis sur Google Maps",
+    "gmapsText": "Chargez la vue satellite de Google Maps avec les photos et avis d'autres visiteurs. Des données seront transmises à Google.",
+    "loadExternal": "Charger le contenu",
+    "videoTitle": "Vidéo",
+    "videoText": "Cette vidéo est fournie par YouTube. Son chargement transmet des données à YouTube (Google).",
+    "comingSoon": "Bientôt"
   },
   "es": {
     "langName": "Español",
@@ -305,7 +323,13 @@
     "featured": "Lugares destacados",
     "precisionApprox": "Ubicación aproximada (centro del pueblo)",
     "descTemplate": "{name}: {cat} en {town}, {region} ({country}).",
-    "statusLabel": "Nota"
+    "statusLabel": "Nota",
+    "gmapsTitle": "Fotos y opiniones en Google Maps",
+    "gmapsText": "Carga la vista satélite de Google Maps con fotos y opiniones de otros visitantes. Se enviarán datos a Google.",
+    "loadExternal": "Cargar contenido",
+    "videoTitle": "Vídeo",
+    "videoText": "Este vídeo lo proporciona YouTube. Al cargarlo se envían datos a YouTube (Google).",
+    "comingSoon": "Próximamente"
   },
   "it": {
     "langName": "Italiano",
@@ -382,7 +406,13 @@
     "featured": "Luoghi in evidenza",
     "precisionApprox": "Posizione approssimativa (centro paese)",
     "descTemplate": "{name}: {cat} a {town}, {region} ({country}).",
-    "statusLabel": "Nota"
+    "statusLabel": "Nota",
+    "gmapsTitle": "Foto e recensioni su Google Maps",
+    "gmapsText": "Carica la vista satellitare di Google Maps con foto e recensioni di altri visitatori. I dati verranno trasmessi a Google.",
+    "loadExternal": "Carica contenuto",
+    "videoTitle": "Video",
+    "videoText": "Questo video è fornito da YouTube. Caricandolo vengono trasmessi dati a YouTube (Google).",
+    "comingSoon": "Prossimamente"
   },
   "nl": {
     "langName": "Nederlands",
@@ -459,6 +489,12 @@
     "featured": "Uitgelichte plekken",
     "precisionApprox": "Locatie bij benadering (centrum)",
     "descTemplate": "{name}: {cat} in {town}, {region} ({country}).",
-    "statusLabel": "Opmerking"
+    "statusLabel": "Opmerking",
+    "gmapsTitle": "Foto's en reviews op Google Maps",
+    "gmapsText": "Laad de satellietweergave van Google Maps met foto's en reviews van andere bezoekers. Er worden gegevens naar Google verzonden.",
+    "loadExternal": "Inhoud laden",
+    "videoTitle": "Video",
+    "videoText": "Deze video wordt aangeboden door YouTube. Bij het laden worden gegevens naar YouTube (Google) verzonden.",
+    "comingSoon": "Binnenkort"
   }
 }

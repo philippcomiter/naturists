@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { loadPlaces } from "./src/sheet.mjs";
+import { illustration } from "./src/illustration.mjs";
 
 const ROOT = new URL(".", import.meta.url).pathname;
 const DIST = join(ROOT, "dist");
@@ -74,7 +75,7 @@ const sitemap = [];
 
 // ---------- Layout ----------
 
-function layout({ lang, title, description, pathFor, body, mapPoints = null, jsonLd = null }) {
+function layout({ lang, title, description, pathFor, body, mapPoints = null, jsonLd = null, ogImage = "/assets/hero.jpg" }) {
   const canonical = BASE + pathFor(lang);
   const alternates = LANGS.map(
     (l) => `<link rel="alternate" hreflang="${l}" href="${BASE + pathFor(l)}">`
@@ -110,6 +111,7 @@ function layout({ lang, title, description, pathFor, body, mapPoints = null, jso
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${canonical}">
+  ${ogImage ? `<meta property="og:image" content="${BASE + ogImage}">` : ""}
   <meta name="theme-color" content="#0e7c86">
   <link rel="stylesheet" href="/assets/styles.css">
   ${mapAssets}
@@ -132,6 +134,7 @@ ${body}
   </div>
 </footer>
 ${mapScript}
+<script defer src="/assets/embeds.js"></script>
 </body>
 </html>
 `;
@@ -139,7 +142,7 @@ ${mapScript}
 
 const card = (lang, p) => `
     <a class="card" href="${paths.place(lang, p)}" data-cat="${p.type}">
-      <div class="card-visual ${p.type}"><span class="badge">${esc(catName(lang, p.type))}</span></div>
+      <div class="card-visual ${p.type}"><img src="${imgPath(p)}" alt="" loading="lazy" width="1200" height="900"><span class="badge">${esc(catName(lang, p.type))}</span></div>
       <div class="card-body">
         <p class="card-title">${esc(p.name)}</p>
         <p class="card-meta">${esc([p.town || p.region, countryName(lang, p.country)].filter(Boolean).join(" · "))}</p>
@@ -154,6 +157,9 @@ const chips = (lang, list) => {
     </div>`;
 };
 
+const imgPath = (p) => p.photo || `/img/${p.id}.svg`;
+const imgLabel = (p) => [...new Set([p.town, p.region].filter(Boolean))].join(" · ");
+
 const points = (lang, list) =>
   list.filter(hasGeo).map((p) => ({ n: p.name, t: p.type, c: catName(lang, p.type), la: p.lat, ln: p.lng, u: paths.place(lang, p) }));
 
@@ -165,6 +171,12 @@ copyFileSync(join(ROOT, "src/styles.css"), join(DIST, "assets/styles.css"));
 copyFileSync(join(ROOT, "src/map.js"), join(DIST, "assets/map.js"));
 
 const countries = [...new Set(places.map((p) => p.country))];
+mkdirSync(join(DIST, "img"), { recursive: true });
+for (const p of places) writeFileSync(join(DIST, "img", `${p.id}.svg`), illustration(p, imgLabel(p)));
+copyFileSync(join(ROOT, "src/embeds.js"), join(DIST, "assets/embeds.js"));
+for (const f of ["hero", "lake", "campsite", "resort"]) for (const v of ["", "-sm"]) copyFileSync(join(ROOT, `src/img/${f}${v}.jpg`), join(DIST, `assets/${f}${v}.jpg`));
+// Kategorie-Kacheln der Startseite (Bild aus ElevenLabs)
+const TILES = [["beach", "hero"], ["lake", "lake"], ["campsite", "campsite"], ["resort", "resort"]];
 // Startseite: offizielle Orte mit genauen Koordinaten, je Land höchstens zwei, insgesamt zwölf
 const featured = (() => {
   const pick = [], perCountry = {};
@@ -193,12 +205,19 @@ for (const lang of LANGS) {
     pathFor: paths.home,
     mapPoints: points(lang, places),
     body: `
-<div class="hero"><div class="wrap">
+<div class="cover" style="background-image:url('/assets/hero.jpg')"><div class="wrap">
   <h1>${esc(t(lang, "heroTitle"))}</h1>
   <p>${esc(t(lang, "heroText"))}</p>
+</div></div>
+<section><div class="wrap">
+  <div class="tiles">${TILES.map(([cat, img]) => {
+    const n = places.filter((p) => p.type === cat).length;
+    return `<div class="tile"><img src="/assets/${img}-sm.jpg" alt="" loading="lazy" width="688" height="384"><div class="tile-text"><strong>${esc(i18n[lang].categoriesPlural[cat])}</strong><span>${n ? `${n} ${esc(t(lang, n === 1 ? "place" : "places"))}` : esc(t(lang, "comingSoon"))}</span></div></div>`;
+  }).join("")}
+  </div>
   ${chips(lang, places)}
   <div id="map" class="map"></div>
-</div></div>
+</div></section>
 <section><div class="wrap">
   <h2>${esc(t(lang, "countries"))}</h2>
   <div class="country-list">
@@ -276,9 +295,16 @@ for (const lang of LANGS) {
 </div></div>
 <section><div class="wrap place-layout">
   <div>
+    <figure class="hero-img"><img src="${imgPath(p)}" alt="${esc(p.name)}" width="1200" height="900">${p.photo && p.photoCredit ? `<figcaption>${esc(p.photoCredit)}</figcaption>` : ""}</figure>
     <p class="lead">${esc(desc(lang, p))}</p>
     ${hasGeo(p) ? `<div id="map" class="map small"></div>` : ""}
     ${hasGeo(p) && p.precision !== "Ort genau" ? `<p class="card-meta">${esc(t(lang, "precisionApprox"))}</p>` : ""}
+    ${hasGeo(p) ? `<h2 class="sub">${esc(t(lang, "gmapsTitle"))}</h2>
+    <div class="consent" data-embed="https://maps.google.com/maps?q=${p.lat},${p.lng}&amp;z=15&amp;t=k&amp;output=embed&amp;hl=${lang}" data-title="Google Maps">
+      <p>${esc(t(lang, "gmapsText"))}</p><button type="button" class="btn secondary">${esc(t(lang, "loadExternal"))}</button></div>` : ""}
+    ${p.youtube ? `<h2 class="sub">${esc(t(lang, "videoTitle"))}</h2>
+    <div class="consent video" data-embed="https://www.youtube-nocookie.com/embed/${esc(p.youtube)}?rel=0" data-title="YouTube">
+      <p>${esc(t(lang, "videoText"))}</p><button type="button" class="btn secondary">${esc(t(lang, "loadExternal"))}</button></div>` : ""}
   </div>
   <aside class="facts">
     <dl>
@@ -324,7 +350,18 @@ for (const lang of LANGS) {
     body: `
 <section><div class="wrap legal">
   <h1>${esc(t(lang, "privacy"))}</h1>
-  <p>Platzhalter: Die Datenschutzerklärung wird vor dem Livegang ergänzt (Hosting bei Cloudflare, Kartenkacheln von OpenStreetMap, Leaflet über cdnjs).</p>
+  <h2 class="sub">Verantwortlicher</h2>
+  <p>${esc(im.company)}, ${esc(im.street)}, ${esc(im.city)}, E-Mail: <a href="mailto:${esc(im.email)}">${esc(im.email)}</a></p>
+  <h2 class="sub">Hosting</h2>
+  <p>Diese Seite wird bei Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) gehostet. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert. Wir setzen keine Cookies und keine Analyse-Werkzeuge ein.</p>
+  <h2 class="sub">Karten (OpenStreetMap, cdnjs)</h2>
+  <p>Für die Karten laden wir die Bibliothek Leaflet über cdnjs (Cloudflare) und Kartenkacheln von der OpenStreetMap Foundation (St John’s Innovation Centre, Cambridge, CB4 0WS, Großbritannien). Dabei wird Ihre IP-Adresse an diese Anbieter übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an einer übersichtlichen Darstellung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <h2 class="sub">Google Maps und YouTube</h2>
+  <p>Auf den Seiten einzelner Orte können Sie Google Maps und YouTube-Videos laden. Diese Inhalte werden erst geladen, wenn Sie auf „Inhalt laden“ klicken. Erst dann werden Daten wie Ihre IP-Adresse an Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) übertragen. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). YouTube-Videos binden wir im erweiterten Datenschutzmodus (youtube-nocookie.com) ein. Weitere Informationen: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
+  <h2 class="sub">Ihre Rechte</h2>
+  <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, zum Beispiel dem Bayerischen Landesamt für Datenschutzaufsicht.</p>
+  <h2 class="sub">Bildnachweise</h2>
+  <p>Die Illustrationen der Orte sind eigene, automatisch erzeugte Grafiken. Fotos von Wikimedia Commons sind am Bild mit Urheber und Lizenz gekennzeichnet.</p>
 </div></section>`,
   }));
 }

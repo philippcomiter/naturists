@@ -82,6 +82,9 @@ export async function loadPlaces(root) {
       website: r["Webseite"] || "",
       verified: /^(ja|yes|x|true)$/i.test(r["Geprüft"] || ""),
       description: { de: r["Beschreibung"] || "", en: r["Beschreibung EN"] || "" },
+      youtube: (r["YouTube"] || "").replace(/^.*(?:v=|youtu\.be\/|embed\/)([\w-]{11}).*$/, "$1"),
+      photo: r["Foto URL"] || "",
+      photoCredit: r["Foto Credit"] || "",
     });
   }
   return places;
