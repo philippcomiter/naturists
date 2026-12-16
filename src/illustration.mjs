@@ -89,9 +89,25 @@ export function illustration(p, label = "") {
     }
     const ux = 300 + Math.floor(r() * 600), uy = shoreY + 120 + Math.floor(r() * 40);
     const uc = pick(["#ff5a5f", "#0e7c86", "#f2a93b", "#3b82c4"]);
-    parts.push(`<g transform="translate(${ux} ${uy})"><line x1="0" y1="0" x2="0" y2="-120" stroke="#6b4f3a" stroke-width="6"/>
+    if (p.type !== "campsite" && p.type !== "resort") parts.push(`<g transform="translate(${ux} ${uy})"><line x1="0" y1="0" x2="0" y2="-120" stroke="#6b4f3a" stroke-width="6"/>
       <path d="M-95 -110 Q 0 -190 95 -110 Z" fill="${uc}"/><path d="M-95 -110 Q -30 -150 0 -112 Q 30 -150 95 -110" fill="#ffffff" opacity="0.35"/>
       <rect x="40" y="10" width="120" height="44" rx="10" fill="${pick(["#ffffff", "#ffd6a5", "#bde0fe"])}" transform="rotate(-6)"/></g>`);
+  }
+
+  // Motiv je Kategorie: Zelt für Campingplätze, Haus mit Pool für Hotels/Resorts
+  if (p.type === "campsite") {
+    const tx = 720 + Math.floor(r() * 220), ty = H - 215;
+    const tc = pick(["#fff7ea", "#ffe8cc", "#f4f1e8"]);
+    parts.push(`<g transform="translate(${tx} ${ty})"><ellipse cx="0" cy="6" rx="190" ry="20" fill="#000" opacity="0.12"/>
+      <path d="M-170 0 L0 -230 L170 0 Z" fill="${tc}"/><path d="M0 -230 L170 0 L60 0 Z" fill="#000" opacity="0.07"/>
+      <path d="M-46 0 L0 -120 L46 0 Z" fill="#6b4f3a" opacity="0.75"/><line x1="0" y1="-230" x2="0" y2="-262" stroke="#6b4f3a" stroke-width="5"/>
+      <path d="M0 -262 l34 10 l-34 10 Z" fill="#ff5a5f"/></g>`);
+  } else if (p.type === "resort") {
+    const hx = 600 + Math.floor(r() * 200), hy = H - 200;
+    parts.push(`<g transform="translate(${hx} ${hy})"><rect x="-10" y="-210" width="380" height="210" rx="8" fill="#fbfaf6"/>
+      <rect x="-10" y="-226" width="380" height="22" rx="6" fill="#e9e2d4"/>
+      ${[0, 1, 2, 3].map((i) => `<rect x="${20 + i * 88}" y="-180" width="52" height="60" rx="26" fill="#7fb7d0"/><rect x="${20 + i * 88}" y="-90" width="52" height="70" rx="4" fill="#7fb7d0"/>`).join("")}
+      <rect x="-120" y="6" width="420" height="58" rx="14" fill="#5ec4d6"/><path d="M-100 30 q30 -10 60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-width="4" fill="none" opacity="0.6"/></g>`);
   }
 
   // Beschriftung

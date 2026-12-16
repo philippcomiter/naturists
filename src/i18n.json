@@ -65,7 +65,9 @@
       "RS": "Serbien",
       "RU": "Russland",
       "SE": "Schweden",
-      "SK": "Slowakei"
+      "SK": "Slowakei",
+      "SI": "Slowenien",
+      "CH": "Schweiz"
     },
     "place": "Ort",
     "status": "Status",
@@ -148,7 +150,9 @@
       "RS": "Serbia",
       "RU": "Russia",
       "SE": "Sweden",
-      "SK": "Slovakia"
+      "SK": "Slovakia",
+      "SI": "Slovenia",
+      "CH": "Switzerland"
     },
     "place": "place",
     "status": "Status",
@@ -231,7 +235,9 @@
       "RS": "Serbie",
       "RU": "Russie",
       "SE": "Suède",
-      "SK": "Slovaquie"
+      "SK": "Slovaquie",
+      "SI": "Slovénie",
+      "CH": "Suisse"
     },
     "place": "lieu",
     "status": "Statut",
@@ -314,7 +320,9 @@
       "RS": "Serbia",
       "RU": "Rusia",
       "SE": "Suecia",
-      "SK": "Eslovaquia"
+      "SK": "Eslovaquia",
+      "SI": "Eslovenia",
+      "CH": "Suiza"
     },
     "place": "lugar",
     "status": "Estado",
@@ -397,7 +405,9 @@
       "RS": "Serbia",
       "RU": "Russia",
       "SE": "Svezia",
-      "SK": "Slovacchia"
+      "SK": "Slovacchia",
+      "SI": "Slovenia",
+      "CH": "Svizzera"
     },
     "place": "luogo",
     "status": "Stato",
@@ -480,7 +490,9 @@
       "RS": "Servië",
       "RU": "Rusland",
       "SE": "Zweden",
-      "SK": "Slowakije"
+      "SK": "Slowakije",
+      "SI": "Slovenië",
+      "CH": "Zwitserland"
     },
     "place": "plek",
     "status": "Status",

@@ -289,7 +289,7 @@ for (const lang of LANGS) {
   <div class="place-head">
     <span class="pill">${esc(catName(lang, p.type))}</span>
     ${where ? `<span class="pill">${esc(where)}</span>` : ""}
-    ${lang === "de" && p.status ? `<span class="pill">${esc(p.status)}</span>` : ""}
+    ${lang === "de" && p.status && p.status !== catName(lang, p.type) ? `<span class="pill">${esc(p.status)}</span>` : ""}
     ${p.verified ? "" : `<span class="pill warn">${esc(t(lang, "unverified"))}</span>`}
   </div>
 </div></div>

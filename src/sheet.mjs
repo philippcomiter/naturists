@@ -11,7 +11,7 @@ export const COUNTRY_ISO = {
   "Italien": "IT", "Kroatien": "HR", "Lettland": "LV", "Litauen": "LT", "Luxemburg": "LU",
   "Montenegro": "ME", "Niederlande": "NL", "Norwegen": "NO", "Österreich": "AT", "Polen": "PL",
   "Portugal": "PT", "Rumänien": "RO", "Russland": "RU", "Schweden": "SE", "Serbien": "RS",
-  "Slowakei": "SK", "Spanien": "ES", "Vereinigtes Königreich": "GB", "Großbritannien": "GB", "Zypern": "CY",
+  "Slowakei": "SK", "Spanien": "ES", "Vereinigtes Königreich": "GB", "Großbritannien": "GB", "Zypern": "CY", "Slowenien": "SI", "Schweiz": "CH",
 };
 
 // Kategorie im Sheet (deutsch) -> interner Code
@@ -47,20 +47,29 @@ const num = (v) => {
 };
 
 export async function loadPlaces(root) {
-  let text;
-  if (process.env.SHEET_CSV_URL) {
-    const res = await fetch(process.env.SHEET_CSV_URL);
-    if (!res.ok) throw new Error(`Sheet nicht abrufbar: HTTP ${res.status}`);
-    text = await res.text();
-    console.log("Daten aus dem veröffentlichten Google Sheet geladen.");
-  } else {
-    const file = `${root}/data/places.csv`;
-    if (!existsSync(file)) throw new Error("data/places.csv fehlt");
-    text = readFileSync(file, "utf8");
+  // Drei Tabs: Strände, FKK Camping, Fkk Hotels. Je Tab eine CSV-URL (SHEET_CSV_URL,
+  // SHEET_CAMPING_CSV_URL, SHEET_HOTELS_CSV_URL) oder die Datei im Ordner data/.
+  const sources = [
+    ["SHEET_CSV_URL", "places.csv"],
+    ["SHEET_CAMPING_CSV_URL", "camping.csv"],
+    ["SHEET_HOTELS_CSV_URL", "hotels.csv"],
+  ];
+  const texts = [];
+  for (const [env, fileName] of sources) {
+    if (process.env[env]) {
+      const res = await fetch(process.env[env]);
+      if (!res.ok) throw new Error(`Sheet nicht abrufbar (${env}): HTTP ${res.status}`);
+      texts.push(await res.text());
+      console.log(`Daten aus ${env} geladen.`);
+    } else if (existsSync(`${root}/data/${fileName}`)) {
+      texts.push(readFileSync(`${root}/data/${fileName}`, "utf8"));
+    } else if (fileName === "places.csv") {
+      throw new Error("data/places.csv fehlt");
+    }
   }
   const seen = new Set();
   const places = [];
-  for (const r of parseCsv(text)) {
+  for (const r of texts.flatMap(parseCsv)) {
     const site = (r["Seite"] || "FKK").toLowerCase();
     if (site === "swinger") continue; // gehört auf die getrennte Swinger-Seite
     const country = COUNTRY_ISO[r["Land"]];
