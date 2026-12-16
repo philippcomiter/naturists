@@ -1,4 +1,4 @@
-# NaturistMap (Arbeitstitel)
+# Nudist Insider
 
 Mehrsprachiges Verzeichnis für FKK-Strände, Naturisten-Campingplätze, Resorts und Saunen in Europa.
 Statische Seite, gebaut mit einem eigenen kleinen Generator ohne externe Abhängigkeiten, gehostet bei Cloudflare.
@@ -69,7 +69,7 @@ Fehlt eine Beschreibung in einer Sprache, wird die englische verwendet.
 
 ## Offene Punkte
 
-- Endgültiger Name und Domain (`config.json` → `siteName`, `baseUrl`)
+- Domain nudistinsider.com registrieren und bei Cloudflare verbinden
 - Daten aus Google Sheet laden statt aus `data/places.json`
 - Koordinaten und Webseiten der Beispielorte prüfen
 - Datenschutzerklärung
