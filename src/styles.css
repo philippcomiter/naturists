@@ -160,7 +160,7 @@ h2.sub { font-size: 20px; margin: 32px 0 12px; }
 .logo { gap: 0; }
 .logo-mark { margin-right: 10px; }
 .logo-a { color: #1d4e6b; }
-.logo-b { color: #e8543e; }
+.logo-b { color: #f5be3c; }
 
 .top-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .top-card { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s; display: block; }
