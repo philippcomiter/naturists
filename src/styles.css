@@ -167,3 +167,10 @@ h2.sub { font-size: 20px; margin: 32px 0 12px; }
 .top-card:hover { transform: translateY(-3px); }
 .top-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 @media (max-width: 800px) { .top-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+.results { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 8px; }
+.results .card-title { font-size: 15px; }
+.results .card-meta { font-size: 13px; }
+.results-count { color: var(--muted); font-size: 14px; white-space: nowrap; }
+@media (max-width: 1000px) { .results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .results { grid-template-columns: 1fr 1fr; gap: 12px; } .sec-head { flex-direction: column; align-items: flex-start; gap: 0; } }

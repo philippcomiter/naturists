@@ -137,7 +137,6 @@ ${body}
 </footer>
 ${mapScript}
 <script defer src="/assets/embeds.js"></script>
-<script defer src="/assets/slides.js"></script>
 </body>
 </html>
 `;
@@ -167,8 +166,13 @@ const cardPath = (p) => (p.photo ? p.photo.replace(/^(\/photos\/[^/]+)\.jpg$/, "
 const credit = (p) => p.photoCredit ? (p.photoSource ? `<a href="${esc(p.photoSource)}" rel="noopener">${esc(p.photoCredit)}</a>` : esc(p.photoCredit)) : "";
 const imgLabel = (p) => [...new Set([p.town, p.region].filter(Boolean))].join(" · ");
 
-const points = (lang, list) =>
-  list.filter(hasGeo).map((p) => ({ n: p.name, t: p.type, c: catName(lang, p.type), la: p.lat, ln: p.lng, u: paths.place(lang, p) }));
+const TOP_IDS = ["es-trenc", "maspalomas-fkk-bereich", "plage-du-village-naturiste-cap-d-agde", "plage-chm-montalivet", "plage-d-euronat", "koversada", "elia", "super-paradise", "playa-de-papagayo", "playa-de-sotavento", "nugal", "fkk-strand-prora", "sylt-fkk-strande-u-a-abessinien-buhne-16", "praia-do-meco", "plage-de-pampelonne-fkk-teile"];
+// Relevanz: echtes Titelbild, bekannte Orte, geprüft, Video, offiziell, genaue Koordinaten
+const score = (p) => (p.photo ? 100 : 0) + (TOP_IDS.includes(p.id) ? 50 : 0) + (p.verified ? 30 : 0) + (p.youtube ? 20 : 0)
+  + (/offiziell/i.test(p.status || "") ? 15 : 0) + (p.precision === "Ort genau" ? 10 : 0) + (p.website ? 5 : 0);
+const points = (lang, list, full = false) =>
+  list.filter(hasGeo).map((p) => ({ n: p.name, t: p.type, c: catName(lang, p.type), la: p.lat, ln: p.lng, u: paths.place(lang, p),
+    ...(full ? { i: cardPath(p), m: [p.town || p.region, countryName(lang, p.country)].filter(Boolean).join(" · "), s: score(p) } : {}) }));
 
 // ---------- Seiten ----------
 
@@ -181,7 +185,6 @@ const countries = [...new Set(places.map((p) => p.country))];
 mkdirSync(join(DIST, "img"), { recursive: true });
 for (const p of places) writeFileSync(join(DIST, "img", `${p.id}.svg`), illustration(p, imgLabel(p)));
 copyFileSync(join(ROOT, "src/embeds.js"), join(DIST, "assets/embeds.js"));
-copyFileSync(join(ROOT, "src/slides.js"), join(DIST, "assets/slides.js"));
 for (const f of ["logo.png", "favicon.png"]) copyFileSync(join(ROOT, "src/img", f), join(DIST, "assets", f));
 if (existsSync(join(ROOT, "src/photos"))) cpSync(join(ROOT, "src/photos"), join(DIST, "photos"), { recursive: true });
 for (const f of ["hero", "lake", "campsite", "resort"]) for (const v of ["", "-sm"]) copyFileSync(join(ROOT, `src/img/${f}${v}.jpg`), join(DIST, `assets/${f}${v}.jpg`));
@@ -204,8 +207,6 @@ const featured = (() => {
 const SLIDE_ORDER = ["cala-macarella", "platja-des-cavallet", "torre-salsa-funcitedda", "vera-playa", "lokrum-fkk-strand", "plaka-fkk-teil"];
 const slides = places.filter((p) => p.photo && p.type === "beach")
   .sort((a, b) => ((SLIDE_ORDER.indexOf(a.id) + 1) || 99) - ((SLIDE_ORDER.indexOf(b.id) + 1) || 99));
-// Zwölf Karten (3 Zeilen à 4): Strände mit Foto, aufgefüllt mit weiteren bekannten Stränden
-const top12 = [...slides, ...["es-trenc", "maspalomas-fkk-bereich", "plage-du-village-naturiste-cap-d-agde"].map((id) => places.find((p) => p.id === id)).filter((p) => p && !p.photo)].slice(0, 12);
 for (const lang of LANGS) {
   // Startseite
   const countryLinks = countries
@@ -219,7 +220,7 @@ for (const lang of LANGS) {
     title: `${config.siteName} – ${t(lang, "tagline")}`,
     description: t(lang, "heroText"),
     pathFor: paths.home,
-    mapPoints: points(lang, places),
+    mapPoints: points(lang, places, true),
     body: `
 <div class="cover" style="background-image:url('/assets/hero.jpg')"><div class="wrap">
   <h1>${esc(t(lang, "heroTitle"))}</h1>
@@ -235,10 +236,8 @@ for (const lang of LANGS) {
   <div id="map" class="map"></div>
 </div></section>
 <section><div class="wrap">
-  <h2>${esc(t(lang, "featured"))}</h2>
-  <div class="top-grid">${top12.map((p) => `
-    <a class="top-card" href="${paths.place(lang, p)}"><img src="${cardPath(p)}" alt="${esc(p.name)}" loading="lazy" width="900" height="675"></a>`).join("")}
-  </div>
+  <div class="sec-head"><h2>${esc(t(lang, "resultsTitle"))}</h2><span class="results-count" id="results-count" data-tpl="${esc(t(lang, "resultsCount"))}"></span></div>
+  <div class="grid results" id="results" data-empty="${esc(t(lang, "resultsEmpty"))}"></div>
 </div></section>
 <section><div class="wrap">
   <h2>${esc(t(lang, "countries"))}</h2>

@@ -84,7 +84,10 @@
     "videoText": "Dieses Video wird von YouTube bereitgestellt. Beim Laden werden Daten an YouTube (Google) übertragen.",
     "comingSoon": "Demnächst",
     "toMap": "Zur Karte",
-    "mapTitle": "Alle Orte auf der Karte"
+    "mapTitle": "Alle Orte auf der Karte",
+    "resultsTitle": "Die relevantesten Orte im Kartenausschnitt",
+    "resultsCount": "%n von %t Orten",
+    "resultsEmpty": "In diesem Kartenausschnitt gibt es noch keine Orte."
   },
   "en": {
     "langName": "English",
@@ -171,7 +174,10 @@
     "videoText": "This video is provided by YouTube. Loading it sends data to YouTube (Google).",
     "comingSoon": "Coming soon",
     "toMap": "Open the map",
-    "mapTitle": "All places on the map"
+    "mapTitle": "All places on the map",
+    "resultsTitle": "Most relevant places in this map view",
+    "resultsCount": "%n of %t places",
+    "resultsEmpty": "No places in this map view yet."
   },
   "fr": {
     "langName": "Français",
@@ -258,7 +264,10 @@
     "videoText": "Cette vidéo est fournie par YouTube. Son chargement transmet des données à YouTube (Google).",
     "comingSoon": "Bientôt",
     "toMap": "Voir la carte",
-    "mapTitle": "Tous les lieux sur la carte"
+    "mapTitle": "Tous les lieux sur la carte",
+    "resultsTitle": "Les lieux les plus pertinents dans cette zone",
+    "resultsCount": "%n sur %t lieux",
+    "resultsEmpty": "Aucun lieu dans cette zone pour le moment."
   },
   "es": {
     "langName": "Español",
@@ -345,7 +354,10 @@
     "videoText": "Este vídeo lo proporciona YouTube. Al cargarlo se envían datos a YouTube (Google).",
     "comingSoon": "Próximamente",
     "toMap": "Ver el mapa",
-    "mapTitle": "Todos los lugares en el mapa"
+    "mapTitle": "Todos los lugares en el mapa",
+    "resultsTitle": "Los lugares más relevantes en esta zona del mapa",
+    "resultsCount": "%n de %t lugares",
+    "resultsEmpty": "Todavía no hay lugares en esta zona."
   },
   "it": {
     "langName": "Italiano",
@@ -432,7 +444,10 @@
     "videoText": "Questo video è fornito da YouTube. Caricandolo vengono trasmessi dati a YouTube (Google).",
     "comingSoon": "Prossimamente",
     "toMap": "Vai alla mappa",
-    "mapTitle": "Tutti i luoghi sulla mappa"
+    "mapTitle": "Tutti i luoghi sulla mappa",
+    "resultsTitle": "I luoghi più rilevanti in quest'area della mappa",
+    "resultsCount": "%n di %t luoghi",
+    "resultsEmpty": "Ancora nessun luogo in quest'area."
   },
   "nl": {
     "langName": "Nederlands",
@@ -519,6 +534,9 @@
     "videoText": "Deze video wordt aangeboden door YouTube. Bij het laden worden gegevens naar YouTube (Google) verzonden.",
     "comingSoon": "Binnenkort",
     "toMap": "Naar de kaart",
-    "mapTitle": "Alle plekken op de kaart"
+    "mapTitle": "Alle plekken op de kaart",
+    "resultsTitle": "De meest relevante plekken in dit kaartbeeld",
+    "resultsCount": "%n van %t plekken",
+    "resultsEmpty": "Nog geen plekken in dit kaartbeeld."
   }
 }
