@@ -94,6 +94,7 @@ export async function loadPlaces(root) {
       youtube: (r["YouTube"] || "").replace(/^.*(?:v=|youtu\.be\/|embed\/)([\w-]{11}).*$/, "$1"),
       photo: r["Foto URL"] || "",
       photoCredit: r["Foto Credit"] || "",
+      photoSource: r["Foto Quelle"] || "",
     });
   }
   return places;

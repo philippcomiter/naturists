@@ -2,7 +2,7 @@
 // Liest config.json, src/i18n.json und die Orte aus dem Google Sheet (bzw. data/places.csv) und schreibt die fertige Seite nach dist/.
 // Keine externen Abhängigkeiten: `node build.mjs` genügt.
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { loadPlaces } from "./src/sheet.mjs";
 import { illustration } from "./src/illustration.mjs";
@@ -135,6 +135,7 @@ ${body}
 </footer>
 ${mapScript}
 <script defer src="/assets/embeds.js"></script>
+<script defer src="/assets/slides.js"></script>
 </body>
 </html>
 `;
@@ -142,7 +143,7 @@ ${mapScript}
 
 const card = (lang, p) => `
     <a class="card" href="${paths.place(lang, p)}" data-cat="${p.type}">
-      <div class="card-visual ${p.type}"><img src="${imgPath(p)}" alt="" loading="lazy" width="1200" height="900"><span class="badge">${esc(catName(lang, p.type))}</span></div>
+      <div class="card-visual ${p.type}"><img src="${thumbPath(p)}" alt="" loading="lazy" width="1200" height="900"><span class="badge">${esc(catName(lang, p.type))}</span></div>
       <div class="card-body">
         <p class="card-title">${esc(p.name)}</p>
         <p class="card-meta">${esc([p.town || p.region, countryName(lang, p.country)].filter(Boolean).join(" · "))}</p>
@@ -158,6 +159,9 @@ const chips = (lang, list) => {
 };
 
 const imgPath = (p) => p.photo || `/img/${p.id}.svg`;
+// Kleine Version (Karten, Profilbild): eigene Fotos liegen als -sm.jpg daneben
+const thumbPath = (p) => (p.photo ? p.photo.replace(/^(\/photos\/[^/]+)\.jpg$/, "$1-sm.jpg") : `/img/${p.id}.svg`);
+const credit = (p) => p.photoCredit ? (p.photoSource ? `<a href="${esc(p.photoSource)}" rel="noopener">${esc(p.photoCredit)}</a>` : esc(p.photoCredit)) : "";
 const imgLabel = (p) => [...new Set([p.town, p.region].filter(Boolean))].join(" · ");
 
 const points = (lang, list) =>
@@ -174,6 +178,8 @@ const countries = [...new Set(places.map((p) => p.country))];
 mkdirSync(join(DIST, "img"), { recursive: true });
 for (const p of places) writeFileSync(join(DIST, "img", `${p.id}.svg`), illustration(p, imgLabel(p)));
 copyFileSync(join(ROOT, "src/embeds.js"), join(DIST, "assets/embeds.js"));
+copyFileSync(join(ROOT, "src/slides.js"), join(DIST, "assets/slides.js"));
+if (existsSync(join(ROOT, "src/photos"))) cpSync(join(ROOT, "src/photos"), join(DIST, "photos"), { recursive: true });
 for (const f of ["hero", "lake", "campsite", "resort"]) for (const v of ["", "-sm"]) copyFileSync(join(ROOT, `src/img/${f}${v}.jpg`), join(DIST, `assets/${f}${v}.jpg`));
 // Kategorie-Kacheln der Startseite (Bild aus ElevenLabs)
 const TILES = [["beach", "hero"], ["lake", "lake"], ["campsite", "campsite"], ["resort", "resort"]];
@@ -181,7 +187,7 @@ const TILES = [["beach", "hero"], ["lake", "lake"], ["campsite", "campsite"], ["
 const featured = (() => {
   const pick = [], perCountry = {};
   const pool = places.filter((p) => hasGeo(p) && /offiziell/i.test(p.status || "") && p.precision === "Ort genau");
-  for (const p of [...pool, ...places.filter(hasGeo)]) {
+  for (const p of [...places.filter((x) => x.photo), ...pool, ...places.filter(hasGeo)]) {
     if (pick.length >= 12) break;
     if (pick.includes(p) || (perCountry[p.country] || 0) >= 2) continue;
     perCountry[p.country] = (perCountry[p.country] || 0) + 1;
@@ -190,6 +196,10 @@ const featured = (() => {
   return pick;
 })();
 
+// Slideshow der Startseite: alle Orte mit echtem Foto (Top-FKK-Strände)
+const SLIDE_ORDER = ["cala-macarella", "platja-des-cavallet", "torre-salsa-funcitedda", "vera-playa", "lokrum-fkk-strand", "plaka-fkk-teil"];
+const slides = places.filter((p) => p.photo && p.type === "beach")
+  .sort((a, b) => ((SLIDE_ORDER.indexOf(a.id) + 1) || 99) - ((SLIDE_ORDER.indexOf(b.id) + 1) || 99));
 for (const lang of LANGS) {
   // Startseite
   const countryLinks = countries
@@ -205,14 +215,18 @@ for (const lang of LANGS) {
     pathFor: paths.home,
     mapPoints: points(lang, places),
     body: `
-<div class="cover" style="background-image:url('/assets/hero.jpg')"><div class="wrap">
-  <h1>${esc(t(lang, "heroTitle"))}</h1>
-  <p>${esc(t(lang, "heroText"))}</p>
-</div></div>
+<div class="cover slideshow">
+  ${(slides.length ? slides : [{ photo: "/assets/hero.jpg" }]).map((p, i) => `<a class="slide${i === 0 ? " active" : ""}"${p.id ? ` href="${paths.place(lang, p)}"` : ""}><img src="${p.photo}" alt="${esc(p.name || "")}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="1600" height="900">${p.id ? `<span class="slide-cap"><strong>${esc(p.name)}</strong> ${esc([p.town || p.region, countryName(lang, p.country)].filter(Boolean).join(" · "))}<small>${esc(p.photoCredit)}</small></span>` : ""}</a>`).join("\n  ")}
+  <div class="wrap">
+    <h1>${esc(t(lang, "heroTitle"))}</h1>
+    <p>${esc(t(lang, "heroText"))}</p>
+  </div>
+  ${slides.length > 1 ? `<div class="slide-dots">${slides.map((_, i) => `<button aria-label="${i + 1}"${i === 0 ? ' class="active"' : ""}></button>`).join("")}</div>` : ""}
+</div>
 <section><div class="wrap">
   <div class="tiles">${TILES.map(([cat, img]) => {
     const n = places.filter((p) => p.type === cat).length;
-    return `<div class="tile"><img src="/assets/${img}-sm.jpg" alt="" loading="lazy" width="688" height="384"><div class="tile-text"><strong>${esc(i18n[lang].categoriesPlural[cat])}</strong><span>${n ? `${n} ${esc(t(lang, n === 1 ? "place" : "places"))}` : esc(t(lang, "comingSoon"))}</span></div></div>`;
+    return `<button class="tile" data-filter="${cat}"><img src="/assets/${img}-sm.jpg" alt="" loading="lazy" width="96" height="96"><span class="tile-text"><strong>${esc(i18n[lang].categoriesPlural[cat])}</strong><span>${n ? `${n} ${esc(t(lang, n === 1 ? "place" : "places"))}` : esc(t(lang, "comingSoon"))}</span></span></button>`;
   }).join("")}
   </div>
   ${chips(lang, places)}
@@ -285,7 +299,7 @@ for (const lang of LANGS) {
       body: `
 <div class="hero"><div class="wrap">
   <div class="breadcrumb"><a href="${paths.home(lang)}">${esc(t(lang, "home"))}</a> › <a href="${paths.country(lang, p.country)}">${esc(cName)}</a> › ${esc(p.name)}</div>
-  <h1>${esc(p.name)}</h1>
+  <div class="title-row">${p.photo ? `<img class="avatar" src="${thumbPath(p)}" alt="" width="96" height="96">` : ""}<h1>${esc(p.name)}</h1></div>
   <div class="place-head">
     <span class="pill">${esc(catName(lang, p.type))}</span>
     ${where ? `<span class="pill">${esc(where)}</span>` : ""}
@@ -295,7 +309,7 @@ for (const lang of LANGS) {
 </div></div>
 <section><div class="wrap place-layout">
   <div>
-    <figure class="hero-img"><img src="${imgPath(p)}" alt="${esc(p.name)}" width="1200" height="900">${p.photo && p.photoCredit ? `<figcaption>${esc(p.photoCredit)}</figcaption>` : ""}</figure>
+    <figure class="hero-img"><img src="${imgPath(p)}" alt="${esc(p.name)}" width="1200" height="900">${p.photo && p.photoCredit ? `<figcaption>${credit(p)}</figcaption>` : ""}</figure>
     <p class="lead">${esc(desc(lang, p))}</p>
     ${hasGeo(p) ? `<div id="map" class="map small"></div>` : ""}
     ${hasGeo(p) && p.precision !== "Ort genau" ? `<p class="card-meta">${esc(t(lang, "precisionApprox"))}</p>` : ""}
