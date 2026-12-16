@@ -32,6 +32,7 @@
       if (group.addLayers) group.addLayers(list); else list.forEach(function (m) { group.addLayer(m); });
       if (!list.length) return;
       if (list.length === 1) { map.setView(list[0].getLatLng(), 11); return; }
+      if (list.length > 300) { map.setView([47.5, 9], window.innerWidth < 700 ? 3 : 4); return; } // ganz Europa statt Weltkarte
       map.fitBounds(L.featureGroup(list).getBounds().pad(0.1), { maxZoom: 9 });
     }
     show(markers);

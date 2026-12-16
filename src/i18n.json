@@ -73,7 +73,7 @@
     "status": "Status",
     "source": "Quelle",
     "showAll": "Alle {count} Orte anzeigen",
-    "featured": "Ausgewählte Orte",
+    "featured": "Die bekanntesten FKK-Strände",
     "precisionApprox": "Lage ungefähr (Ortsmitte)",
     "descTemplate": "{name} ist ein {cat} in {town}, {region} ({country}).",
     "statusLabel": "Hinweis",
@@ -82,7 +82,9 @@
     "loadExternal": "Inhalt laden",
     "videoTitle": "Video",
     "videoText": "Dieses Video wird von YouTube bereitgestellt. Beim Laden werden Daten an YouTube (Google) übertragen.",
-    "comingSoon": "Demnächst"
+    "comingSoon": "Demnächst",
+    "toMap": "Zur Karte",
+    "mapTitle": "Alle Orte auf der Karte"
   },
   "en": {
     "langName": "English",
@@ -158,7 +160,7 @@
     "status": "Status",
     "source": "Source",
     "showAll": "Show all {count} places",
-    "featured": "Featured places",
+    "featured": "The best-known naturist beaches",
     "precisionApprox": "Approximate location (town centre)",
     "descTemplate": "{name} is a {cat} in {town}, {region} ({country}).",
     "statusLabel": "Note",
@@ -167,7 +169,9 @@
     "loadExternal": "Load content",
     "videoTitle": "Video",
     "videoText": "This video is provided by YouTube. Loading it sends data to YouTube (Google).",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "toMap": "Open the map",
+    "mapTitle": "All places on the map"
   },
   "fr": {
     "langName": "Français",
@@ -243,7 +247,7 @@
     "status": "Statut",
     "source": "Source",
     "showAll": "Voir les {count} lieux",
-    "featured": "Lieux à la une",
+    "featured": "Les plages naturistes les plus connues",
     "precisionApprox": "Emplacement approximatif (centre-ville)",
     "descTemplate": "{name} : {cat} à {town}, {region} ({country}).",
     "statusLabel": "Remarque",
@@ -252,7 +256,9 @@
     "loadExternal": "Charger le contenu",
     "videoTitle": "Vidéo",
     "videoText": "Cette vidéo est fournie par YouTube. Son chargement transmet des données à YouTube (Google).",
-    "comingSoon": "Bientôt"
+    "comingSoon": "Bientôt",
+    "toMap": "Voir la carte",
+    "mapTitle": "Tous les lieux sur la carte"
   },
   "es": {
     "langName": "Español",
@@ -328,7 +334,7 @@
     "status": "Estado",
     "source": "Fuente",
     "showAll": "Ver los {count} lugares",
-    "featured": "Lugares destacados",
+    "featured": "Las playas nudistas más conocidas",
     "precisionApprox": "Ubicación aproximada (centro del pueblo)",
     "descTemplate": "{name}: {cat} en {town}, {region} ({country}).",
     "statusLabel": "Nota",
@@ -337,7 +343,9 @@
     "loadExternal": "Cargar contenido",
     "videoTitle": "Vídeo",
     "videoText": "Este vídeo lo proporciona YouTube. Al cargarlo se envían datos a YouTube (Google).",
-    "comingSoon": "Próximamente"
+    "comingSoon": "Próximamente",
+    "toMap": "Ver el mapa",
+    "mapTitle": "Todos los lugares en el mapa"
   },
   "it": {
     "langName": "Italiano",
@@ -413,7 +421,7 @@
     "status": "Stato",
     "source": "Fonte",
     "showAll": "Mostra tutti i {count} luoghi",
-    "featured": "Luoghi in evidenza",
+    "featured": "Le spiagge naturiste più famose",
     "precisionApprox": "Posizione approssimativa (centro paese)",
     "descTemplate": "{name}: {cat} a {town}, {region} ({country}).",
     "statusLabel": "Nota",
@@ -422,7 +430,9 @@
     "loadExternal": "Carica contenuto",
     "videoTitle": "Video",
     "videoText": "Questo video è fornito da YouTube. Caricandolo vengono trasmessi dati a YouTube (Google).",
-    "comingSoon": "Prossimamente"
+    "comingSoon": "Prossimamente",
+    "toMap": "Vai alla mappa",
+    "mapTitle": "Tutti i luoghi sulla mappa"
   },
   "nl": {
     "langName": "Nederlands",
@@ -498,7 +508,7 @@
     "status": "Status",
     "source": "Bron",
     "showAll": "Toon alle {count} plekken",
-    "featured": "Uitgelichte plekken",
+    "featured": "De bekendste naaktstranden",
     "precisionApprox": "Locatie bij benadering (centrum)",
     "descTemplate": "{name}: {cat} in {town}, {region} ({country}).",
     "statusLabel": "Opmerking",
@@ -507,6 +517,8 @@
     "loadExternal": "Inhoud laden",
     "videoTitle": "Video",
     "videoText": "Deze video wordt aangeboden door YouTube. Bij het laden worden gegevens naar YouTube (Google) verzonden.",
-    "comingSoon": "Binnenkort"
+    "comingSoon": "Binnenkort",
+    "toMap": "Naar de kaart",
+    "mapTitle": "Alle plekken op de kaart"
   }
 }
