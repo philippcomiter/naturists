@@ -92,7 +92,7 @@ export async function loadPlaces(root) {
       verified: /^(ja|yes|x|true)$/i.test(r["Geprüft"] || ""),
       description: { de: r["Beschreibung"] || "", en: r["Beschreibung EN"] || "" },
       youtube: (r["YouTube"] || "").replace(/^.*(?:v=|youtu\.be\/|embed\/)([\w-]{11}).*$/, "$1"),
-      photo: r["Foto URL"] || "",
+      photo: (r["Foto URL"] || "").replace(/^https:\/\/(www\.)?nudistinsider\.com(?=\/)/, ""),
       photoCredit: r["Foto Credit"] || "",
       photoSource: r["Foto Quelle"] || "",
     });
