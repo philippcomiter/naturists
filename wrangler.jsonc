@@ -1,0 +1,9 @@
+// Konfiguration für Cloudflare (Workers mit statischen Dateien).
+// Cloudflare baut mit `npm run build` und veröffentlicht dann den Ordner dist/.
+{
+  "name": "naturists",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
