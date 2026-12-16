@@ -122,7 +122,7 @@ function layout({ lang, title, description, pathFor, body, mapPoints = null, jso
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="${paths.home(lang)}"><img class="logo-mark" src="/assets/logo.png" alt="" height="40"><span class="logo-a">Nudist</span><span class="logo-b">Insider</span></a>
+    <a class="logo" href="${paths.home(lang)}"><img class="logo-mark" src="/assets/logo.png" alt="" height="46"><span class="logo-a">Nudist</span><span class="logo-b">Insider</span></a>
     <nav class="lang-switch" aria-label="Language">${langLinks}</nav>
   </div>
 </header>
@@ -130,6 +130,7 @@ function layout({ lang, title, description, pathFor, body, mapPoints = null, jso
 ${body}
 </main>
 <footer class="site-footer">
+  <div class="wrap"><img class="footer-logo" src="/assets/logo-full.png" alt="Nudist Insider" height="56" loading="lazy"></div>
   <div class="wrap">
     <div>© ${new Date().getFullYear()} ${esc(config.siteName)} · ${esc(t(lang, "footerNote"))}</div>
     <div><a href="${paths.imprint(lang)}">${esc(t(lang, "imprint"))}</a><a href="${paths.privacy(lang)}">${esc(t(lang, "privacy"))}</a></div>
@@ -185,7 +186,7 @@ const countries = [...new Set(places.map((p) => p.country))];
 mkdirSync(join(DIST, "img"), { recursive: true });
 for (const p of places) writeFileSync(join(DIST, "img", `${p.id}.svg`), illustration(p, imgLabel(p)));
 copyFileSync(join(ROOT, "src/embeds.js"), join(DIST, "assets/embeds.js"));
-for (const f of ["logo.png", "favicon.png"]) copyFileSync(join(ROOT, "src/img", f), join(DIST, "assets", f));
+for (const f of ["logo.png", "favicon.png", "logo-full.png"]) copyFileSync(join(ROOT, "src/img", f), join(DIST, "assets", f));
 if (existsSync(join(ROOT, "src/photos"))) cpSync(join(ROOT, "src/photos"), join(DIST, "photos"), { recursive: true });
 for (const f of ["hero", "lake", "campsite", "resort"]) for (const v of ["", "-sm"]) copyFileSync(join(ROOT, `src/img/${f}${v}.jpg`), join(DIST, `assets/${f}${v}.jpg`));
 // Kategorie-Kacheln der Startseite (Bild aus ElevenLabs)

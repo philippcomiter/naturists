@@ -24,7 +24,7 @@ img { max-width: 100%; display: block; }
 .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; color: var(--sea); letter-spacing: -0.02em; }
-.logo-mark { height: 40px; width: auto; }
+.logo-mark { height: 46px; width: auto; }
 .lang-switch { display: flex; gap: 4px; flex-wrap: wrap; }
 .lang-switch a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--muted); padding: 6px 10px; border-radius: 999px; }
 .lang-switch a:hover { background: var(--sand); color: var(--ink); }
@@ -178,3 +178,6 @@ h2.sub { font-size: 20px; margin: 32px 0 12px; }
 .results-count { color: var(--muted); font-size: 14px; white-space: nowrap; }
 @media (max-width: 1000px) { .results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 800px) { .results { grid-template-columns: 1fr 1fr; gap: 12px; } .sec-head { flex-direction: column; align-items: flex-start; gap: 0; } }
+
+.footer-logo { height: 56px; width: auto; margin-bottom: 16px; display: block; }
+.logo { font-size: 22px; }
