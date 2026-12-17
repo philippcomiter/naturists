@@ -287,7 +287,7 @@ for (const lang of LANGS) {
     write(paths.place(lang, p), layout({
       lang,
       title: `${p.name} – ${catName(lang, p.type)}, ${p.town || p.region || cName} | ${config.siteName}`,
-      description: desc(lang, p) || `${p.name}: ${catName(lang, p.type)} in ${p.town}, ${cName}.`,
+      description: desc(lang, p).split(/\n\s*\n/)[0] || `${p.name}: ${catName(lang, p.type)} in ${p.town}, ${cName}.`,
       pathFor: (l) => paths.place(l, p),
       mapPoints: points(lang, [p]),
       jsonLd: {
@@ -313,7 +313,7 @@ for (const lang of LANGS) {
 <section><div class="wrap place-layout">
   <div>
     <figure class="hero-img"><img src="${imgPath(p)}" alt="${esc(p.name)}" width="${p.photo ? 1600 : 1200}" height="900">${p.photo && p.photoCredit ? `<figcaption>${credit(p)}</figcaption>` : ""}</figure>
-    <p class="lead">${esc(desc(lang, p))}</p>
+    ${desc(lang, p).split(/\n\s*\n/).map((t, i) => `<p${i ? "" : ' class="lead"'}>${esc(t.trim())}</p>`).join("\n    ")}
     ${hasGeo(p) ? `<div id="map" class="map small"></div>` : ""}
     ${hasGeo(p) && p.precision !== "Ort genau" ? `<p class="card-meta">${esc(t(lang, "precisionApprox"))}</p>` : ""}
     ${p.youtube ? `<h2 class="sub">${esc(t(lang, "videoTitle"))}</h2>
