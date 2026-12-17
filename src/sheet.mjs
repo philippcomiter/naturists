@@ -90,7 +90,7 @@ export async function loadPlaces(root) {
       source: r["Quelle"] || "",
       website: r["Webseite"] || "",
       verified: /^(ja|yes|x|true)$/i.test(r["Geprüft"] || ""),
-      description: { de: r["Beschreibung"] || "", en: r["Beschreibung EN"] || "" },
+      description: { de: r["Beschreibung"] || "", en: r["Beschreibung EN"] || "", fr: r["Beschreibung FR"] || "", es: r["Beschreibung ES"] || "", it: r["Beschreibung IT"] || "", nl: r["Beschreibung NL"] || "" },
       youtube: (r["YouTube"] || "").replace(/^.*(?:v=|youtu\.be\/|embed\/)([\w-]{11}).*$/, "$1"),
       photo: (r["Foto URL"] || "").replace(/^https:\/\/(www\.)?nudistinsider\.com(?=\/)/, ""),
       photoCredit: r["Foto Credit"] || "",

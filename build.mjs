@@ -316,9 +316,6 @@ for (const lang of LANGS) {
     <p class="lead">${esc(desc(lang, p))}</p>
     ${hasGeo(p) ? `<div id="map" class="map small"></div>` : ""}
     ${hasGeo(p) && p.precision !== "Ort genau" ? `<p class="card-meta">${esc(t(lang, "precisionApprox"))}</p>` : ""}
-    ${hasGeo(p) ? `<h2 class="sub">${esc(t(lang, "gmapsTitle"))}</h2>
-    <div class="consent" data-embed="https://maps.google.com/maps?q=${p.lat},${p.lng}&amp;z=15&amp;t=k&amp;output=embed&amp;hl=${lang}" data-title="Google Maps">
-      <p>${esc(t(lang, "gmapsText"))}</p><button type="button" class="btn secondary">${esc(t(lang, "loadExternal"))}</button></div>` : ""}
     ${p.youtube ? `<h2 class="sub">${esc(t(lang, "videoTitle"))}</h2>
     <div class="consent video" data-embed="https://www.youtube-nocookie.com/embed/${esc(p.youtube)}?rel=0" data-title="YouTube">
       <p>${esc(t(lang, "videoText"))}</p><button type="button" class="btn secondary">${esc(t(lang, "loadExternal"))}</button></div>` : ""}
@@ -327,7 +324,6 @@ for (const lang of LANGS) {
     <dl>
       <dt>${esc(t(lang, "type"))}</dt><dd>${esc(catName(lang, p.type))}</dd>
       <dt>${esc(t(lang, "location"))}</dt><dd>${esc([p.town, cName].filter(Boolean).join(", "))}</dd>
-      ${p.source ? `<dt>${esc(t(lang, "source"))}</dt><dd>${esc(p.source)}</dd>` : ""}
     </dl>
     <div class="btn-row">
       ${hasGeo(p) ? `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">${esc(t(lang, "directions"))}</a>` : ""}
@@ -373,8 +369,8 @@ for (const lang of LANGS) {
   <p>Diese Seite wird bei Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) gehostet. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert. Wir setzen keine Cookies und keine Analyse-Werkzeuge ein.</p>
   <h2 class="sub">Karten (OpenStreetMap, cdnjs)</h2>
   <p>Für die Karten laden wir die Bibliothek Leaflet über cdnjs (Cloudflare) und Kartenkacheln von der OpenStreetMap Foundation (St John’s Innovation Centre, Cambridge, CB4 0WS, Großbritannien). Dabei wird Ihre IP-Adresse an diese Anbieter übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an einer übersichtlichen Darstellung (Art. 6 Abs. 1 lit. f DSGVO).</p>
-  <h2 class="sub">Google Maps und YouTube</h2>
-  <p>Auf den Seiten einzelner Orte können Sie Google Maps und YouTube-Videos laden. Diese Inhalte werden erst geladen, wenn Sie auf „Inhalt laden“ klicken. Erst dann werden Daten wie Ihre IP-Adresse an Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) übertragen. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). YouTube-Videos binden wir im erweiterten Datenschutzmodus (youtube-nocookie.com) ein. Weitere Informationen: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
+  <h2 class="sub">YouTube</h2>
+  <p>Auf den Seiten einzelner Orte können Sie YouTube-Videos laden. Diese Inhalte werden erst geladen, wenn Sie auf „Inhalt laden“ klicken. Erst dann werden Daten wie Ihre IP-Adresse an Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) übertragen. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). YouTube-Videos binden wir im erweiterten Datenschutzmodus (youtube-nocookie.com) ein. Der Button „Route planen“ öffnet Google Maps in einem neuen Fenster; erst dann werden Daten an Google übertragen. Weitere Informationen: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
   <h2 class="sub">Ihre Rechte</h2>
   <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, zum Beispiel dem Bayerischen Landesamt für Datenschutzaufsicht.</p>
   <h2 class="sub">Bildnachweise</h2>
